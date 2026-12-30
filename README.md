@@ -4,7 +4,7 @@ Backend del sitio web personal orientado a publicar información personal y téc
 
 ## Stack base
 
-- [Go](https://golang.org/) 1.25
+- [Go](https://golang.org/) 1.27.5
 - [Go Fiber](https://gofiber.io/) v3 — Framework web de alto rendimiento
 - [JWT](https://jwt.io/) — Autenticación y autorización
 - [Docker](https://www.docker.com/) — Empaquetado del backend para despliegue
@@ -147,12 +147,18 @@ El servidor inicia en `http://localhost:3100`.
 1. El cliente (admin panel) hace `POST /api/private/upload-image` con `multipart/form-data` y campo `file`.
 2. El backend valida tipo MIME (`image/jpeg`, `image/png`, `image/gif`, `image/webp`) y tamaño (≤ 5 MB).
 3. El archivo se sube a GCS bajo el prefix `portfolio-images/{uuid}.{ext}` con `Cache-Control: private`.
-4. La respuesta devuelve `{ "url": "https://storage.googleapis.com/<bucket>/portfolio-images/..." }`.
-5. El cliente incluye esa URL en el campo `imageUrls` del payload de create/update, o la inserta en el body del editor.
+4. La respuesta incluye `url` (canónica) y `previewUrl` (firmada para previsualizar).
+5. El cliente genera el texto sugerido a partir del nombre original. En el cuerpo HTML usa `<img src="…" alt="…">`. En la galería envía `imageUrls` e `imageAlts` en el mismo orden.
+
+### Texto alternativo
+
+`imageAlts` es opcional en experiencias y capacidades. Cada posición admite hasta 500 caracteres de texto plano. Si se descarta una URL inválida también se descarta su descripción. Al actualizar sin enviar `imageAlts`, las URL conservadas mantienen sus descripciones.
+
+Para imágenes sin descripción, la vista pública intenta obtenerla del archivo y descarta identificadores como UUID. Si hace falta usa el encabezado de sección anterior o el título de la entrada. El HTML con `alt=""` explícito se considera decorativo. Las sugerencias para contenido antiguo se calculan en lectura y no modifican la base de datos.
 
 ### Validación de `imageUrls`
 
-El campo `imageUrls` en experiencias y skills se valida en `sanitizer.ValidateURLSlice`:
+`normalizeImages` valida cada URL de las experiencias y capacidades con `sanitizer.IsValidURL`.
 
 - Solo se aceptan URLs con esquema **`http`** o **`https`**. Las `data:` URLs y cualquier otro esquema se descartan silenciosamente.
 - Longitud máxima por URL: **2 048 caracteres** (`MaxImageURLLength`).

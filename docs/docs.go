@@ -293,6 +293,12 @@ const docTemplate = `{
                                 "body": {
                                     "type": "string"
                                 },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
                                 "imageUrls": {
                                     "type": "array",
                                     "items": {
@@ -378,6 +384,12 @@ const docTemplate = `{
                             "properties": {
                                 "body": {
                                     "type": "string"
+                                },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
                                 },
                                 "imageUrls": {
                                     "type": "array",
@@ -839,6 +851,12 @@ const docTemplate = `{
                                 "body": {
                                     "type": "string"
                                 },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
                                 "imageUrls": {
                                     "type": "array",
                                     "items": {
@@ -924,6 +942,12 @@ const docTemplate = `{
                             "properties": {
                                 "body": {
                                     "type": "string"
+                                },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
                                 },
                                 "imageUrls": {
                                     "type": "array",
@@ -1528,6 +1552,12 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "imageAlts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "imageUrls": {
                     "type": "array",

@@ -287,6 +287,12 @@
                                 "body": {
                                     "type": "string"
                                 },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
                                 "imageUrls": {
                                     "type": "array",
                                     "items": {
@@ -372,6 +378,12 @@
                             "properties": {
                                 "body": {
                                     "type": "string"
+                                },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
                                 },
                                 "imageUrls": {
                                     "type": "array",
@@ -833,6 +845,12 @@
                                 "body": {
                                     "type": "string"
                                 },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
                                 "imageUrls": {
                                     "type": "array",
                                     "items": {
@@ -918,6 +936,12 @@
                             "properties": {
                                 "body": {
                                     "type": "string"
+                                },
+                                "imageAlts": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
                                 },
                                 "imageUrls": {
                                     "type": "array",
@@ -1522,6 +1546,12 @@
                 },
                 "id": {
                     "type": "string"
+                },
+                "imageAlts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "imageUrls": {
                     "type": "array",
