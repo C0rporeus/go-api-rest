@@ -78,6 +78,7 @@ func (s *SkillService) ListPublicSkills(c fiber.Ctx) error {
 	for _, item := range all {
 		if item.Visibility == constants.VisibilityPublic && isSkillExperience(item) {
 			// The landing renders the cover as a 48 px mark: send its thumbnail too.
+			item.Body, _ = bodyImages(item.Body, item.Title, true)
 			skills = append(skills, withThumbURL(item))
 		}
 	}
@@ -127,7 +128,7 @@ func (s *SkillService) ListAllSkills(c fiber.Ctx) error {
 // @Accept       json
 // @Produce      json
 // @Security     BearerAuth
-// @Param        skill  body  object{title=string,summary=string,body=string,imageUrls=[]string,tags=[]string,visibility=string}  true  "Datos"
+// @Param        skill  body  object{title=string,summary=string,body=string,imageUrls=[]string,imageAlts=[]string,tags=[]string,visibility=string}  true  "Datos"
 // @Success      200  {object}  userModel.Experience
 // @Failure      400  {object}  map[string]interface{}
 // @Failure      500  {object}  map[string]interface{}
@@ -151,6 +152,7 @@ func (s *SkillService) CreateSkill(c fiber.Ctx) error {
 		Summary:    payload.Summary,
 		Body:       payload.Body,
 		ImageURLs:  payload.ImageURLs,
+		ImageAlts:  payload.ImageAlts,
 		Tags:       ensureSkillTag(payload.Tags),
 		Visibility: payload.Visibility,
 		CreatedAt:  now,
@@ -172,7 +174,7 @@ func (s *SkillService) CreateSkill(c fiber.Ctx) error {
 // @Produce      json
 // @Security     BearerAuth
 // @Param        id     path  string  true  "ID de la skill"
-// @Param        skill  body  object{title=string,summary=string,body=string,imageUrls=[]string,tags=[]string,visibility=string}  true  "Datos"
+// @Param        skill  body  object{title=string,summary=string,body=string,imageUrls=[]string,imageAlts=[]string,tags=[]string,visibility=string}  true  "Datos"
 // @Success      200  {object}  userModel.Experience
 // @Failure      400  {object}  map[string]interface{}
 // @Failure      404  {object}  map[string]interface{}
@@ -208,6 +210,7 @@ func (s *SkillService) UpdateSkill(c fiber.Ctx) error {
 	}
 	existing.Summary = payload.Summary
 	existing.Body = payload.Body
+	existing.ImageAlts = updatedImageAlts(existing, payload)
 	existing.ImageURLs = payload.ImageURLs
 	existing.Tags = ensureSkillTag(payload.Tags)
 	existing.Visibility = payload.Visibility

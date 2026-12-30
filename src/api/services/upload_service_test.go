@@ -170,16 +170,16 @@ func TestUploadImage_Success(t *testing.T) {
 
 func TestNormalizeImageURLs_StripsSignedParamsFromGCS(t *testing.T) {
 	t.Setenv("GCS_BUCKET_NAME", "test-bucket")
-	got := normalizeImageURLs([]string{
+	got, _ := normalizeImages([]string{
 		"https://storage.googleapis.com/test-bucket/portfolio-images/a.jpg?X-Goog-Signature=abc",
 		"https://example.com/b.jpg?w=200",
-	})
+	}, nil)
 	want := []string{
 		"https://storage.googleapis.com/test-bucket/portfolio-images/a.jpg",
 		"https://example.com/b.jpg?w=200",
 	}
 	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
-		t.Errorf("normalizeImageURLs() = %v, want %v", got, want)
+		t.Errorf("normalizeImages() = %v, want %v", got, want)
 	}
 }
 

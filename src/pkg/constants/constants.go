@@ -88,6 +88,7 @@ const (
 	MaxBodyLength      = 50000
 	MaxTagLength       = 50
 	MaxTagCount        = 20
+	MaxImageAltLength  = 500
 	MaxImageURLCount   = 10
 	MaxImageURLLength  = 2048 // GCS signed URLs can be long; keep below browser/server limits
 	MaxBase64InputSize = 1_000_000

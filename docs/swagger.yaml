@@ -8,6 +8,10 @@ definitions:
         type: string
       id:
         type: string
+      imageAlts:
+        items:
+          type: string
+        type: array
       imageUrls:
         items:
           type: string
@@ -219,6 +223,10 @@ paths:
           properties:
             body:
               type: string
+            imageAlts:
+              items:
+                type: string
+              type: array
             imageUrls:
               items:
                 type: string
@@ -313,6 +321,10 @@ paths:
           properties:
             body:
               type: string
+            imageAlts:
+              items:
+                type: string
+              type: array
             imageUrls:
               items:
                 type: string
@@ -578,6 +590,10 @@ paths:
           properties:
             body:
               type: string
+            imageAlts:
+              items:
+                type: string
+              type: array
             imageUrls:
               items:
                 type: string
@@ -671,6 +687,10 @@ paths:
           properties:
             body:
               type: string
+            imageAlts:
+              items:
+                type: string
+              type: array
             imageUrls:
               items:
                 type: string

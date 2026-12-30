@@ -73,6 +73,7 @@ func (s *BlogPageService) RenderArticle(c fiber.Ctx) error {
 	embedded := item
 	embedded.ImageURLs = append([]string(nil), item.ImageURLs...)
 	SignExperienceImageURLs(ctx, &embedded)
+	embedded.Body, _ = bodyImages(embedded.Body, embedded.Title, true)
 
 	head, err := blogHeadTags(item, shareImage, embedded)
 	if err != nil {

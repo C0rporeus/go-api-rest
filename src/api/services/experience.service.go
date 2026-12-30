@@ -50,6 +50,10 @@ func (s *ExperienceService) ListPublicExperiences(c fiber.Ctx) error {
 	cards := c.Query("view") == cardsViewParam
 	if cards {
 		public = toCardViews(public)
+	} else {
+		for i := range public {
+			public[i].Body, _ = bodyImages(public[i].Body, public[i].Title, true)
+		}
 	}
 
 	etag := buildCollectionETag(public)
@@ -91,7 +95,7 @@ func (s *ExperienceService) ListAllExperiences(c fiber.Ctx) error {
 // @Accept       json
 // @Produce      json
 // @Security     BearerAuth
-// @Param        experience  body  object{title=string,summary=string,body=string,imageUrls=[]string,tags=[]string,visibility=string}  true  "Datos"
+// @Param        experience  body  object{title=string,summary=string,body=string,imageUrls=[]string,imageAlts=[]string,tags=[]string,visibility=string}  true  "Datos"
 // @Success      200  {object}  userModel.Experience
 // @Failure      400  {object}  map[string]interface{}
 // @Failure      500  {object}  map[string]interface{}
@@ -115,6 +119,7 @@ func (s *ExperienceService) CreateExperience(c fiber.Ctx) error {
 		Summary:    payload.Summary,
 		Body:       payload.Body,
 		ImageURLs:  payload.ImageURLs,
+		ImageAlts:  payload.ImageAlts,
 		Tags:       payload.Tags,
 		Visibility: payload.Visibility,
 		CreatedAt:  now,
@@ -136,7 +141,7 @@ func (s *ExperienceService) CreateExperience(c fiber.Ctx) error {
 // @Produce      json
 // @Security     BearerAuth
 // @Param        id          path  string  true  "ID de la experiencia"
-// @Param        experience  body  object{title=string,summary=string,body=string,imageUrls=[]string,tags=[]string,visibility=string}  true  "Datos"
+// @Param        experience  body  object{title=string,summary=string,body=string,imageUrls=[]string,imageAlts=[]string,tags=[]string,visibility=string}  true  "Datos"
 // @Success      200  {object}  userModel.Experience
 // @Failure      400  {object}  map[string]interface{}
 // @Failure      404  {object}  map[string]interface{}
@@ -168,6 +173,7 @@ func (s *ExperienceService) UpdateExperience(c fiber.Ctx) error {
 	}
 	existing.Summary = payload.Summary
 	existing.Body = payload.Body
+	existing.ImageAlts = updatedImageAlts(existing, payload)
 	existing.ImageURLs = payload.ImageURLs
 	existing.Tags = payload.Tags
 	existing.Visibility = payload.Visibility

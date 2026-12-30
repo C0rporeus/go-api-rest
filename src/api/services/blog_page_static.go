@@ -68,7 +68,11 @@ func blogStaticArticle(item models.Experience) string {
 	}
 	b.WriteString(`<p class="article-meta">Publicado <time datetime="` + esc(item.CreatedAt) + `">` + esc(dateOnly(item.CreatedAt)) + `</time></p>`)
 	b.WriteString(`</header><div class="article-content">`)
-	b.WriteString(sanitizer.SanitizeHTML(item.Body))
+	body, first := bodyImages(sanitizer.SanitizeHTML(item.Body), item.Title, true)
+	if cover := galleryCover(item); cover.src != "" && cover.src != first.src {
+		b.WriteString(`<img src="` + esc(cover.src) + `" alt="` + esc(cover.alt) + `">`)
+	}
+	b.WriteString(body)
 	b.WriteString(`</div><p><a href="/blog/">Todos los artículos</a></p></article></main>`)
 	return b.String()
 }
