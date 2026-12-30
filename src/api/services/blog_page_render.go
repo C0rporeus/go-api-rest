@@ -25,7 +25,6 @@ var blogKindTags = map[string]bool{"blog": true, "articulo": true, "article": tr
 var (
 	titleTagPattern   = regexp.MustCompile(`(?is)<title[^>]*>.*?</title>`)
 	htmlTagPattern    = regexp.MustCompile(`(?s)<[^>]*>`)
-	firstImgPattern   = regexp.MustCompile(`(?i)<img\b[^>]*\bsrc=["']([^"']+)["']`)
 	gcsUploadPattern  = regexp.MustCompile(`(?i)^https://storage\.googleapis\.com/[^/]+/portfolio-images/([0-9a-f-]{36}\.(?:jpe?g|png|gif|webp))(?:[?#].*)?$`)
 	whitespacePattern = regexp.MustCompile(`\s+`)
 	accentReplacer    = strings.NewReplacer("á", "a", "é", "e", "í", "i", "ó", "o", "ú", "u", "ü", "u", "ñ", "n")
@@ -68,18 +67,7 @@ func blogMetaDescription(summary, body string) string {
 // they are served through GET /api/media/:name?variant=og (1200x630 JPEG).
 // Must be called with canonical (unsigned) URLs.
 func blogShareImage(item models.Experience) string {
-	candidate := ""
-	for _, u := range item.ImageURLs {
-		if strings.TrimSpace(u) != "" {
-			candidate = strings.TrimSpace(u)
-			break
-		}
-	}
-	if candidate == "" {
-		if m := firstImgPattern.FindStringSubmatch(item.Body); m != nil {
-			candidate = html.UnescapeString(m[1])
-		}
-	}
+	candidate := contentCover(item).src
 	if m := gcsUploadPattern.FindStringSubmatch(candidate); m != nil {
 		return constants.PublicAPIURL() + "/api/media/" + strings.ToLower(m[1]) + "?variant=og"
 	}
@@ -115,7 +103,9 @@ func blogHeadTags(item models.Experience, shareImage string, embedded models.Exp
 	if shareImage != "" {
 		meta("name", "twitter:card", "summary_large_image")
 		meta("property", "og:image", shareImage)
-		meta("property", "og:image:alt", item.Title)
+		alt := contentCover(item).alt
+		meta("property", "og:image:alt", alt)
+		meta("name", "twitter:image:alt", alt)
 		meta("name", "twitter:image", shareImage)
 		if strings.HasSuffix(shareImage, "?variant=og") {
 			meta("property", "og:image:type", "image/jpeg")
