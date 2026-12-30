@@ -34,6 +34,8 @@ var (
 	ugcPolicy = func() *bluemonday.Policy {
 		p := bluemonday.UGCPolicy()
 		p.AllowAttrs("class").Globally()
+		// UGCPolicy's default pattern drops punctuation such as “&” and “:”.
+		p.AllowAttrs("alt").OnElements("img")
 		p.AllowAttrs("target", "rel").OnElements("a")
 		return p
 	}()

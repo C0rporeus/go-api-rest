@@ -1,7 +1,6 @@
 package services
 
 import (
-	"regexp"
 	"strings"
 
 	userModel "backend-yonathan/src/models"
@@ -16,15 +15,14 @@ const (
 	cardSummaryRunes = 220
 )
 
-var firstImageSrcPattern = regexp.MustCompile(`(?i)<img[^>]+src=["']([^"']+)["']`)
-
 // toCardView drops the heavy HTML body from an experience while keeping what a
 // card needs: a summary (derived from the body when empty) and a cover image
 // (first body image when imageUrls is empty). Call before signing URLs.
 func toCardView(item userModel.Experience) userModel.Experience {
 	if len(item.ImageURLs) == 0 {
-		if match := firstImageSrcPattern.FindStringSubmatch(item.Body); len(match) == 2 {
-			item.ImageURLs = []string{match[1]}
+		if cover := contentCover(item); cover.src != "" {
+			item.ImageURLs = []string{cover.src}
+			item.ImageAlts = []string{cover.alt}
 		}
 	}
 	if strings.TrimSpace(item.Summary) == "" {

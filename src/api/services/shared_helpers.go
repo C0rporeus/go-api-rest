@@ -13,6 +13,7 @@ type experiencePayload struct {
 	Summary    string   `json:"summary"`
 	Body       string   `json:"body"`
 	ImageURLs  []string `json:"imageUrls"`
+	ImageAlts  []string `json:"imageAlts,omitempty"`
 	Tags       []string `json:"tags"`
 	Visibility string   `json:"visibility"`
 }
@@ -43,22 +44,6 @@ func normalizeVisibility(visibility string) string {
 	return v
 }
 
-// normalizeImageURLs validates URLs and drops signing params from GCS URLs so the
-// database never stores expiring signed URLs (the admin edits signed copies).
-func normalizeImageURLs(urls []string) []string {
-	valid := sanitizer.ValidateURLSlice(urls, constants.MaxImageURLCount)
-	prefix := constants.GCSURLPrefix()
-	if prefix == "" {
-		return valid
-	}
-	for i, u := range valid {
-		if strings.HasPrefix(u, prefix) {
-			valid[i] = stripQueryParams(u)
-		}
-	}
-	return valid
-}
-
 func normalizeTags(tags []string) []string {
 	return sanitizer.SanitizeSlice(tags, constants.MaxTagCount, func(tag string) string {
 		cleaned := sanitizer.SanitizePlainText(tag, constants.MaxTagLength)
@@ -73,7 +58,7 @@ func sanitizePayload(p *experiencePayload) {
 	p.Title = sanitizer.SanitizePlainText(p.Title, constants.MaxTitleLength)
 	p.Summary = sanitizer.SanitizePlainText(p.Summary, constants.MaxSummaryLength)
 	p.Body = StripBodySignedParams(sanitizer.SanitizeRichText(p.Body, constants.MaxBodyLength))
-	p.ImageURLs = normalizeImageURLs(p.ImageURLs)
+	p.ImageURLs, p.ImageAlts = normalizeImages(p.ImageURLs, p.ImageAlts)
 	p.Tags = normalizeTags(p.Tags)
 	p.Visibility = normalizeVisibility(p.Visibility)
 }

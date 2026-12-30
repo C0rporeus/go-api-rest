@@ -6,6 +6,7 @@ type Experience struct {
 	Summary   string   `json:"summary"`
 	Body      string   `json:"body"`
 	ImageURLs []string `json:"imageUrls"`
+	ImageAlts []string `json:"imageAlts,omitempty"`
 	// ThumbURL is only filled by the cards view (response-only, never persisted).
 	ThumbURL   string   `json:"thumbUrl,omitempty" dynamodbav:"-"`
 	Tags       []string `json:"tags"`
